@@ -35,6 +35,11 @@ builder.Services.AddHttpClient<IProductClient, ProductClient>(c =>
 {
     c.BaseAddress = new Uri(builder.Configuration["ProductService:BaseUrl"] ?? "https://localhost:7260");
 });
+builder.Services.AddHttpClient<IProductClient, ProductClient>(c =>
+{
+    c.BaseAddress = new Uri(builder.Configuration["ProductService:BaseUrl"] ?? "https://localhost:7260");
+});
+
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c => {

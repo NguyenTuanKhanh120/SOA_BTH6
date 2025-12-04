@@ -68,5 +68,30 @@ namespace ProductService.Controllers
             await _context.SaveChangesAsync();
             return NoContent();
         }
+        // POST: api/Products/{id}/decrement
+        [HttpPost("{id}/decrement")]
+        public async Task<IActionResult> DecrementStock(int id, [FromBody] int quantity)
+        {
+            var product = await _context.Products.FindAsync(id);
+            if (product == null) return NotFound();
+            if (product.Quantity < quantity) return BadRequest("Not enough stock");
+            product.Quantity -= quantity;
+            product.UpdatedAt = DateTime.UtcNow;
+            await _context.SaveChangesAsync();
+            return Ok(product);
+        }
+
+        // POST: api/Products/{id}/increment
+        [HttpPost("{id}/increment")]
+        public async Task<IActionResult> IncrementStock(int id, [FromBody] int quantity)
+        {
+            var product = await _context.Products.FindAsync(id);
+            if (product == null) return NotFound();
+            product.Quantity += quantity;
+            product.UpdatedAt = DateTime.UtcNow;
+            await _context.SaveChangesAsync();
+            return Ok(product);
+        }
+
     }
 }

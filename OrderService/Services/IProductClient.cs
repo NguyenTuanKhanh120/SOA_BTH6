@@ -5,6 +5,8 @@ namespace OrderService.Services
     public interface IProductClient
     {
         Task<ProductDto?> GetProductAsync(int productId, string? token = null);
+        Task<bool> DecrementStockAsync(int productId, int quantity, string? token = null);
+        Task<bool> IncrementStockAsync(int productId, int quantity, string? token = null);
     }
 
     public class ProductDto
